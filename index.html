@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GeeksforGeeks | CSS Logo Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><b>&lt;/&gt; CSS LOGO LAB</b><button id="reset">↺ คืนค่าเริ่มต้น</button></header>
+    <h1>GeeksforGeeks</h1>
+    <section aria-label="ตัวอย่างโลโก้">
+      <div class="wrapper" role="img" aria-label="โลโก้ GeeksforGeeks">
+        <div class="circle circle1"></div>
+        <div class="circle circle2"></div>
+      </div>
+    </section>
+    <nav aria-label="ขั้นตอนการวาด">
+      <button data-step="1">1 วงกลม</button>
+      <button data-step="2">2 ตัดขอบ</button>
+      <button data-step="3" aria-pressed="true">3 เชื่อมเส้น</button>
+    </nav>
+    <footer>
+      <label>สีโลโก้ <input type="color" id="color" value="#248653"><output for="color">#248653</output></label>
+      <label>ขนาด <input type="range" id="size" min="40" max="100" value="80"><output for="size">80%</output></label>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,87 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #f1f5f2;
+  color: #153429;
+  font: 16px Arial, Tahoma, sans-serif;
+}
+main { width: min(760px, 92%); margin: 6vh auto; }
+header, footer, nav, label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+b { font: bold 14px monospace; letter-spacing: 1px; color: #20784d; }
+h1 { font-size: clamp(32px, 7vw, 58px); letter-spacing: -.05em; margin: 22px 0; }
+section {
+  --paper: white;
+  display: grid;
+  place-items: center;
+  background: var(--paper);
+  height: clamp(220px, 52vw, 360px);
+  border: 1px solid #d6e2da;
+  border-radius: 22px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+/* ใช้ em เพื่อให้ทุกส่วนย่อขยายตามขนาดตัวอักษรของ wrapper */
+.wrapper {
+  display: flex;
+  color: var(--ink, #248653);
+  font-size: calc(min(3.2cqw, 16px) * var(--scale, .8));
+  isolation: isolate;
+}
+.circle {
+  position: relative;
+  width: 14em;
+  height: 14em;
+  border: 2em solid currentColor;
+  border-radius: 50%;
+}
+/* สามเหลี่ยมสีเดียวกับพื้นหลังบังขอบวงกลมทั้งสองด้าน */
+.circle::after {
+  content: "";
+  position: absolute;
+  top: -3.5em;
+  border-top: 10em solid transparent;
+}
+.circle1::after { left: -5em; border-left: 14em solid var(--paper); }
+.circle2::after { right: -5em; border-right: 14em solid var(--paper); }
+/* เส้นเชื่อมวางทับสามเหลี่ยม */
+.circle1::before {
+  content: "";
+  position: absolute;
+  left: -1.8em;
+  top: 4.5em;
+  width: 27.6em;
+  height: 2em;
+  background: currentColor;
+  z-index: 1;
+}
+[data-stage="1"] .circle::after,
+[data-stage="1"] .circle1::before,
+[data-stage="2"] .circle1::before { display: none; }
+
+nav { margin: 16px 0; gap: 6px; }
+button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  padding: 10px 4px;
+  border: 0;
+  border-radius: 10px;
+}
+nav button { flex: 1; background: #dfeae3; }
+button:hover { background: #cce3d5; }
+button[aria-pressed="true"] { background: #155539; color: white; }
+footer { background: white; padding: 20px; border-radius: 16px; }
+input { accent-color: #248653; cursor: pointer; }
+input[type=color] { width: 38px; height: 36px; border: 0; background: transparent; }
+output { font: bold 15px monospace; min-width: 4ch; }
+@media (max-width: 580px) {
+  footer { display: grid; }
+  input[type=range] { flex: 1; min-width: 0; width: 80px; }
+  button, b { font-size: 13px; }
+}
